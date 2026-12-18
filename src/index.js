@@ -1,6 +1,6 @@
 import { SYSTEM_PROMPT } from './prompt.js';
 
-const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 const ALLOWED_ORIGINS = ['https://yorkdevelops.com', 'https://www.yorkdevelops.com'];
 const MAX_MESSAGES = 21;
 const MAX_CONTENT_CHARS = 1000;
