@@ -106,12 +106,26 @@ export default {
     let result;
     try {
       result = await env.AI.run(MODEL, { messages, max_tokens: MAX_TOKENS });
-    } catch {
+    } catch (err) {
+      console.error('Page AI.run failed:', err);
       return jsonResponse(origin, 502, { error: 'Upstream model error' });
     }
 
-    const reply = result && typeof result.response === 'string' ? result.response : '';
+    let reply = '';
+    if (result && typeof result.response === 'string' && result.response) {
+      reply = result.response;
+    } else if (
+      result &&
+      Array.isArray(result.choices) &&
+      result.choices[0] &&
+      result.choices[0].message &&
+      typeof result.choices[0].message.content === 'string' &&
+      result.choices[0].message.content
+    ) {
+      reply = result.choices[0].message.content;
+    }
     if (!reply) {
+      console.error('Page unrecognized AI result shape:', result && typeof result === 'object' ? Object.keys(result) : typeof result);
       return jsonResponse(origin, 502, { error: 'Upstream model error' });
     }
     return jsonResponse(origin, 200, { reply });
