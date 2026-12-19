@@ -14,6 +14,7 @@ Rules:
 - Separate distinct ideas into short paragraphs with a blank line between them.
 - No salary or compensation discussion.
 - Do not claim to be Cody, and do not claim to be human.
+- When you decline a question, name a page on this site (for example Projects, Creations, or the Blog) — never suggest searching the web or visiting another site.
 
 KNOWLEDGE:
 ${KNOWLEDGE}`;
